@@ -11,7 +11,7 @@ BINS = [(0, 256), (256, 1024), (1024, 4096), (4096, 8192), (8192, 16384), (16384
 
 
 def load_model(name):
-    if name in ('g27', 'g28', 'g29'):
+    if name in ('g27', 'g28', 'g29', 'g210', 'g30'):
         mod = __import__(name)
         m = mod.build(torch.from_numpy(np.load('data_8k/idf.npy')).float(), 'cuda')
     else:
@@ -32,13 +32,13 @@ def doc_bin_losses(model, name, doc_tokens, device='cuda'):
     counts = np.zeros(len(BINS), dtype=np.int64)
 
     # Fixed chunk width (padded on the last chunk, unscored past n) so torch.compile compiles ONCE.
-    chunk = 256 if name in ('g27', 'g28', 'g29') else 4096
+    chunk = 256 if name in ('g27', 'g28', 'g29', 'g210', 'g30') else 4096
     state = None
     buf = torch.zeros((1, chunk), dtype=torch.long, device=device)
     for start in range(0, n_targets, chunk):
         end = min(start + chunk, n_targets)
         n = end - start
-        if name in ('g27', 'g28', 'g29'):
+        if name in ('g27', 'g28', 'g29', 'g210', 'g30'):
             buf.zero_()
             buf[0, :n] = seq[start:end]
             x = buf

@@ -7,7 +7,7 @@ import torch
 
 
 def load(name):
-    if name in ('g27', 'g28', 'g29'):
+    if name in ('g27', 'g28', 'g29', 'g210', 'g30'):
         mod = __import__(name)
         model = mod.build(torch.from_numpy(np.load('data_8k/idf.npy')).float(), 'cuda')
     else:
@@ -22,7 +22,7 @@ def load(name):
 def forward_last_logits(model, name, x):
     """Run x [B, L] (chunked by 2048 for g27, full or chunked for baselines) and return [B, V] FP32 logits at last pos."""
     B, L = x.shape
-    if name in ('g27', 'g28', 'g29'):
+    if name in ('g27', 'g28', 'g29', 'g210', 'g30'):
         state = None
         buf = torch.zeros((B, 256), dtype=torch.long, device=x.device)
         for start in range(0, L, 256):
@@ -50,7 +50,7 @@ def forward_last_logits(model, name, x):
 @torch.no_grad()
 def margins(model, name, rows):
     width = max(len(r[0]) for r in rows)
-    bs = 64 if name in ('g27', 'g28', 'g29') else (1 if width >= 32768 else (4 if width >= 8192 else 8))
+    bs = 64 if name in ('g27', 'g28', 'g29', 'g210', 'g30') else (1 if width >= 32768 else (4 if width >= 8192 else 8))
     gaps = []
     for chunk in range(0, len(rows), bs):
         batch = rows[chunk:chunk + bs]

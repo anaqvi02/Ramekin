@@ -16,7 +16,7 @@ from stream import BUDGET, GLOBAL, SMOKE, STEPS, ContiguousChunkStream
 DATA = Path('data_8k')
 CK = Path('checkpoints')
 SEED = 1409
-NAMES = ('g27', 'g28', 'g29', 'ar', 'mamba', 'delta')
+NAMES = ('g27', 'g28', 'g29', 'g210', 'g30', 'ar', 'mamba', 'delta')
 stop = False
 
 
@@ -59,7 +59,7 @@ def source_hash():
 
 
 def construct(name):
-    if name in ('g27', 'g28', 'g29'):
+    if name in ('g27', 'g28', 'g29', 'g210', 'g30'):
         mod = __import__(name)
         prior = torch.from_numpy(np.load(DATA/'idf.npy')).float()
         if prior.shape != (8192,) or not prior.isfinite().all():
@@ -122,7 +122,7 @@ def run(name, smoke, peak):
     job = os.environ['SLURM_JOB_ID']
     print('job',job,os.uname().nodename,torch.cuda.get_device_name(),name,'smoke',smoke)
     random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
-    stream = ContiguousChunkStream(name in ('g27', 'g28', 'g29'), smoke, chunk_width=512 if name == 'g29' else 256)
+    stream = ContiguousChunkStream(name in ('g27', 'g28', 'g29', 'g210', 'g30'), smoke, chunk_width=512 if name in ('g29', 'g210', 'g30') else 256)
     assert stream.budget == (SMOKE*GLOBAL if smoke else BUDGET) and GLOBAL == 65_536
     inputs = check_inputs()
     code = source_hash()
@@ -179,7 +179,7 @@ def run(name, smoke, peak):
             loss.backward()
             nll = nll + ce.detach().float()*(count/target)
             total += count
-        if total != target or (name in ('g27', 'g28', 'g29') and state is None):
+        if total != target or (name in ('g27', 'g28', 'g29', 'g210', 'g30') and state is None):
             raise RuntimeError('invalid accumulation or missing carry')
         if step==first:
             missing = [k for k,p in model.named_parameters() if p.requires_grad and p.grad is None]
