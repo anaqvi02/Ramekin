@@ -1,0 +1,33 @@
+{
+  "code": "5df90802dd9024a02bdc333d07b1e088a6371f1a38c88568695c1be1ae3ac588",
+  "inputs": {
+    "idf.npy": "108c268c97109cb5a8b895e506ad4fd07c5ac54dc77c6a8643dcda78a23f973a",
+    "tokenizer.json": "2f86a47b596247f91ebb5e299d38fc63a7b79b70482faa753b92ca4960725439",
+    "train.bin": "33e457d40e40692083ecdc10a210fef856256aaff6c41dc5453ee3200bdb50cf"
+  },
+  "smoke": {
+    "mamba": {
+      "batch": 65536,
+      "budget": 13107200,
+      "code": "5df90802dd9024a02bdc333d07b1e088a6371f1a38c88568695c1be1ae3ac588",
+      "final": 5.411054062843323,
+      "initial": 8.88070330619812,
+      "inputs": {
+        "idf.npy": "108c268c97109cb5a8b895e506ad4fd07c5ac54dc77c6a8643dcda78a23f973a",
+        "tokenizer.json": "2f86a47b596247f91ebb5e299d38fc63a7b79b70482faa753b92ca4960725439",
+        "train.bin": "33e457d40e40692083ecdc10a210fef856256aaff6c41dc5453ee3200bdb50cf"
+      },
+      "job": "7365",
+      "name": "mamba",
+      "params": 24943680,
+      "peak": 0.002,
+      "peak_bytes": 24907095040,
+      "scored": 13107200,
+      "seconds": 120.10898336209357,
+      "seed": 1409,
+      "status": "pass",
+      "steps": 200,
+      "warmup": 380
+    }
+  }
+}

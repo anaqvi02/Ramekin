@@ -1,0 +1,33 @@
+{
+  "code": "296aa297e0f59b88ac63f5fa7dfdd860b0ccb58b9ce5889d9327d0d63018cb1c",
+  "inputs": {
+    "idf.npy": "108c268c97109cb5a8b895e506ad4fd07c5ac54dc77c6a8643dcda78a23f973a",
+    "tokenizer.json": "2f86a47b596247f91ebb5e299d38fc63a7b79b70482faa753b92ca4960725439",
+    "train.bin": "33e457d40e40692083ecdc10a210fef856256aaff6c41dc5453ee3200bdb50cf"
+  },
+  "smoke": {
+    "ar": {
+      "batch": 65536,
+      "budget": 13107200,
+      "code": "296aa297e0f59b88ac63f5fa7dfdd860b0ccb58b9ce5889d9327d0d63018cb1c",
+      "final": 5.852488422393799,
+      "initial": 8.53699836730957,
+      "inputs": {
+        "idf.npy": "108c268c97109cb5a8b895e506ad4fd07c5ac54dc77c6a8643dcda78a23f973a",
+        "tokenizer.json": "2f86a47b596247f91ebb5e299d38fc63a7b79b70482faa753b92ca4960725439",
+        "train.bin": "33e457d40e40692083ecdc10a210fef856256aaff6c41dc5453ee3200bdb50cf"
+      },
+      "job": "7314",
+      "name": "ar",
+      "params": 24943872,
+      "peak": 0.0025,
+      "peak_bytes": 18522560000,
+      "scored": 13107200,
+      "seconds": 65.14206117298454,
+      "seed": 1409,
+      "status": "pass",
+      "steps": 200,
+      "warmup": 380
+    }
+  }
+}
