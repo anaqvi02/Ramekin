@@ -1,0 +1,18 @@
+{
+  "total_tokens": 2050031680,
+  "lane_tokens": {
+    "books": 1025031533,
+    "web": 1025000147
+  },
+  "docs_by_src": {
+    "books": 9486,
+    "web": 68551
+  },
+  "total_docs": 78037,
+  "val_blocklist_hits": 0,
+  "bytes": 4100063360,
+  "dtype": "uint16 (<u2)",
+  "min_tokens": 8192,
+  "old_skip_prefix": 1600,
+  "elapsed_sec": 2170.5
+}

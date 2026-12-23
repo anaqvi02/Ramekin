@@ -1,0 +1,103 @@
+{
+  "train_stats": {
+    "mean_ms": 1423.7,
+    "mean_tps": 46034.0,
+    "peak_vram_gib": 16.79,
+    "proj_2b_hrs": 12.07
+  },
+  "nf_nll": {
+    "overall": 3.3030184649191923,
+    "bin_4k_8k": 3.373900617994945,
+    "bin_16k_32k": 3.2030733436591383,
+    "mean_p_sink": 0.571003291714323,
+    "occ": 256,
+    "sec": 247.0
+  },
+  "nf_recall": {
+    "neutral_L1024": {
+      "margin": 3.9095535278320312,
+      "both": 24,
+      "pairs": 32,
+      "correct": 56,
+      "total": 64,
+      "p_sink": 0.7632118202745914,
+      "occ": 32
+    },
+    "neutral_L4096": {
+      "margin": 3.8483400344848633,
+      "both": 22,
+      "pairs": 32,
+      "correct": 54,
+      "total": 64,
+      "p_sink": 0.7154103862121701,
+      "occ": 128
+    },
+    "neutral_L8192": {
+      "margin": 3.956941604614258,
+      "both": 23,
+      "pairs": 32,
+      "correct": 55,
+      "total": 64,
+      "p_sink": 0.7049088194034994,
+      "occ": 256
+    },
+    "correction_L914": {
+      "margin": 2.219451904296875,
+      "both": 8,
+      "pairs": 32,
+      "correct": 40,
+      "total": 64,
+      "p_sink": 0.739800063893199,
+      "occ": 32
+    }
+  },
+  "nf_synth": {
+    "N=16 d=8192": {
+      "n": 64,
+      "hits": 12,
+      "hit": 0.1875,
+      "wrongfact": 0.515625,
+      "absent": 0.296875,
+      "occ": 256,
+      "ff_cos_mean": 0.5218489766473795,
+      "ff_cos_heads": [
+        0.5855,
+        0.6115,
+        0.2466,
+        0.6438
+      ]
+    },
+    "N=16 d=24576": {
+      "n": 64,
+      "hits": 21,
+      "hit": 0.328125,
+      "wrongfact": 0.421875,
+      "absent": 0.25,
+      "occ": 256,
+      "ff_cos_mean": 0.525750162532131,
+      "ff_cos_heads": [
+        0.586,
+        0.6212,
+        0.2401,
+        0.6556
+      ]
+    }
+  },
+  "arpp_nll": {
+    "overall": 3.2110751023767623,
+    "bin_4k_8k": 3.2213366110772887,
+    "bin_16k_32k": 3.189469962005785,
+    "step": 7630,
+    "sec": 3.3
+  },
+  "gates": {
+    "nll_le_325": false,
+    "psink_nll_le_045": false,
+    "psink_rec_le_065": false,
+    "neutral_L1024_ge_30": false,
+    "neutral_L8192_ge_29": false,
+    "correction_L914_ge_26": false,
+    "synth_d8192_ge_59": false,
+    "synth_d24576_ge_57": false
+  }
+}

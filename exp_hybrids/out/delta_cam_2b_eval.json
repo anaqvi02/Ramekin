@@ -1,0 +1,45 @@
+{
+  "model": "delta_cam",
+  "ckpt": "/mnt/hpc/work/ah2naqvi/caldera/arena_8k_g27/exp_hybrids/ckpts/delta_cam_2b.pt",
+  "params": 25058444,
+  "step": 30518,
+  "scored": 2000027648,
+  "nll": {
+    "overall": 3.043368895693278,
+    "tokens": 1875858,
+    "bin_4k_8k": 3.136730103404261,
+    "bin_16k_32k": 2.9775495596232022,
+    "sec": 148.8
+  },
+  "recall": {
+    "neutral_L1024": {
+      "margin": 0.22680282592773438,
+      "both": 2,
+      "pairs": 32,
+      "correct": 34,
+      "total": 64
+    },
+    "neutral_L4096": {
+      "margin": 0.07748663425445557,
+      "both": 0,
+      "pairs": 32,
+      "correct": 32,
+      "total": 64
+    },
+    "neutral_L8192": {
+      "margin": 0.04097175598144531,
+      "both": 0,
+      "pairs": 32,
+      "correct": 32,
+      "total": 64
+    },
+    "correction_L914": {
+      "margin": 0.22011566162109375,
+      "both": 3,
+      "pairs": 32,
+      "correct": 35,
+      "total": 64
+    }
+  },
+  "recall_sec": 18.5
+}

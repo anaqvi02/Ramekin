@@ -1,0 +1,47 @@
+{
+  "model": "ar",
+  "ckpt": "/mnt/hpc/work/ah2naqvi/caldera/arena_8k_g27/exp_2b/ckpts/ar_2b.pt",
+  "step": 30518,
+  "scored": 2000000000,
+  "nll": {
+    "overall": 3.0155805157625295,
+    "bin_4k_8k": 2.9589570440650528,
+    "bin_16k_32k": 3.167128255846698,
+    "mean_p_sink": null,
+    "sec": 2.4
+  },
+  "recall": {
+    "neutral_L1024": {
+      "margin": 4.503391265869141,
+      "both": 26,
+      "pairs": 32,
+      "correct": 58,
+      "total": 64,
+      "p_sink": null
+    },
+    "neutral_L4096": {
+      "margin": 3.3206262588500977,
+      "both": 27,
+      "pairs": 32,
+      "correct": 59,
+      "total": 64,
+      "p_sink": null
+    },
+    "neutral_L8192": {
+      "margin": 0.6698799133300781,
+      "both": 8,
+      "pairs": 32,
+      "correct": 40,
+      "total": 64,
+      "p_sink": null
+    },
+    "correction_L914": {
+      "margin": 1.3504600524902344,
+      "both": 17,
+      "pairs": 32,
+      "correct": 46,
+      "total": 64,
+      "p_sink": null
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "nope_evict",
+  "ckpt": "/mnt/hpc/work/ah2naqvi/caldera/arena_8k_g27/exp_hybrids/ckpts/nope_evict_2b.pt",
+  "params": 24953106,
+  "step": 30518,
+  "scored": 2000027648,
+  "nll": {
+    "overall": 3.080935488293929,
+    "tokens": 1875858,
+    "bin_4k_8k": 3.143284123740159,
+    "bin_16k_32k": 3.0278139272548295,
+    "sec": 52.9
+  },
+  "recall": {
+    "neutral_L1024": {
+      "margin": 0.7955360412597656,
+      "both": 12,
+      "pairs": 32,
+      "correct": 44,
+      "total": 64
+    },
+    "neutral_L4096": {
+      "margin": 0.023789405822753906,
+      "both": 0,
+      "pairs": 32,
+      "correct": 32,
+      "total": 64
+    },
+    "neutral_L8192": {
+      "margin": 0.009441375732421875,
+      "both": 0,
+      "pairs": 32,
+      "correct": 32,
+      "total": 64
+    },
+    "correction_L914": {
+      "margin": -0.25312042236328125,
+      "both": 1,
+      "pairs": 32,
+      "correct": 26,
+      "total": 64
+    }
+  },
+  "recall_sec": 18.5
+}

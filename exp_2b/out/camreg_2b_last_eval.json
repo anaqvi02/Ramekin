@@ -1,0 +1,37 @@
+{
+  "model": "camreg_2b_last",
+  "ckpt": "exp_2b/ckpts/camreg_2b_last.pt",
+  "nll": {
+    "overall": 3.061192796952593,
+    "bin_4k_8k": 3.134829653786216,
+    "bin_16k_32k": 2.95936881720242,
+    "mean_p_sink": 0.23830251145785925,
+    "sec": 836.1
+  },
+  "recall": {
+    "neutral_L1024": {
+      "margin": 0.00341796875,
+      "both": 0,
+      "pairs": 32,
+      "p_sink": 0.1842032796703279
+    },
+    "neutral_L4096": {
+      "margin": 0.005859375,
+      "both": 0,
+      "pairs": 32,
+      "p_sink": 0.17953565437346697
+    },
+    "neutral_L8192": {
+      "margin": 0.005859375,
+      "both": 0,
+      "pairs": 32,
+      "p_sink": 0.2222924381494522
+    },
+    "correction_L914": {
+      "margin": -0.0185546875,
+      "both": 0,
+      "pairs": 32,
+      "p_sink": 0.1963328554712493
+    }
+  }
+}

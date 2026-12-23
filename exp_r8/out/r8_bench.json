@@ -1,0 +1,18 @@
+{
+  "nicefish_25m": {
+    "ms_per_step": 7139.2,
+    "tok_per_sec": 9180.0,
+    "peak_vram_gib": 12.62,
+    "proj_50m_hrs": 1.513,
+    "proj_2b_hrs": 60.52
+  },
+  "arpp_25m": {
+    "ms_per_step": 368.9,
+    "tok_per_sec": 177642.0,
+    "peak_vram_gib": 18.1,
+    "proj_50m_hrs": 0.078,
+    "proj_2b_hrs": 3.13
+  },
+  "train_bin_tokens": 525014836,
+  "epochs_for_2b": 3.81
+}
