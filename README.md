@@ -1,6 +1,8 @@
 # Ramekin (WIP)
 
-A strictly O(1)-state language model that beats matched Transformers on long-context NLL, avoids Mamba-2's exponential forgetting, and scales flat to 512K tokens in 2.24 MiB of state. Tl;dr, a three-staged architecture to separate information holding and reasoning across different timescales, in O(1) memory.
+Tl;dr, an attempt at making an architecture that is performant at long-distance tasks, with O(1) memory and inference.
+
+A strictly O(1)-state language model that beats matched Transformers on long-context NLL, avoids Mamba-2's exponential forgetting, and scales flat to 512K tokens in 2.24 MiB of state. 
 
 *(Note: This project has had several names, including Caldera and NiceFish; historical logs and charts under `docs/` and `assets/` reflect the original names.)*
 
