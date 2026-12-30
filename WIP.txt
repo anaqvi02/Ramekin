@@ -59,7 +59,19 @@ HARD GUARDRAILS (NEVER VIOLATE)
         with katn=0 evaluation) so episodic key alignment generalizes to arbitrary natural
         Track A prose and non-synthetic long-context benchmarks (16k-32k).
 
-[2.3] Reviewer #2 Ablations & Systems Audit (Stage 2, after unified 2.0B Stage 1C passes):
+[2.3] Why does Ramekin need multi-phase training? (Fundamental root cause):
+      - Diagnose why single-stage LM pretraining leaves CleanCAM acting as a broad semantic
+        averager (great 16k-32k NLL, near-chance entity recall) instead of learning sharp
+        episodic binding end-to-end without separate sel -> ret -> Arm 2 stages.
+      - Isolate the true culprit(s): (a) truncated BPTT horizon vs. long-distance retrieval
+        targets, (b) sparsity of exact-entity recall gradients relative to local LM loss,
+        (c) cold-start chicken-and-egg between write salience and read sink (unwritten keys
+        get no read gradient; unqueried slots get no write gradient), and (d) competition
+        between semantic averaging and episodic key sharpness across shared heads.
+      - Target: find the minimal architectural or training-objective fix that enables
+        single-phase end-to-end pretraining.
+
+[2.4] Reviewer #2 Ablations & Systems Audit (Stage 2, after unified 2.0B Stage 1C passes):
       - Matched 650M-token quartet: SWA-only, G30-no-Q6, G30-no-CAM, and AR++ + YaRN/NTK RoPE.
       - Paired interleaved Kernel 2.0 vs AR++ (SDPA/FlashAttention) wall-clock & VRAM audit.
       - Non-synthetic 16k-32k natural-prose retrieval / variable-tracking benchmark.
@@ -85,3 +97,15 @@ HARD GUARDRAILS (NEVER VIOLATE)
         distractor interference.
       - Ultra-shallow direct skip paths + descending-neuron-style efference copy feeding
         selected readout outputs back into persistent recurrent/episodic state.
+
+[3.3] Optimal Depth vs. Width (How many layers for a given parameter budget?):
+      - Measure how Ramekin scales across layer count vs. width at fixed parameter budgets
+        (25M, 125M, 350M+), testing whether Q6 + CleanCAM shift the optimal depth-to-width
+        ratio compared to standard Transformers.
+
+[3.4] CleanCAM & Q6 Layer Placement (Where should memory write and read?):
+      - Audit whether the current 6-layer wiring (Q6 after L2; CleanCAM write at L3; both
+        reading at L3 and L5) is optimal or an artifact of the 25M prototype.
+      - Test earlier vs. deeper write layers (entity-token vs. contextual representations),
+        single-write vs. multi-layer writes, read-layer spacing at greater depth, and
+        whether Q6 and CleanCAM should stay parallel or cross-couple directly.
