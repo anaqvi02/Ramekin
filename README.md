@@ -1,19 +1,19 @@
-# Ramekin (`Ramekin-1` / `G30`)
+# Ramekin (WIP)
 
-> **A strictly `O(1)`-state, three-timescale memory-augmented language model that beats matched Transformers on long-context NLL, avoids Mamba-2's exponential forgetting, and scales flat to `512K` tokens in `2.24 MiB` of state.**
+A strictly O(1)-state language model that beats matched Transformers on long-context NLL, avoids Mamba-2's exponential forgetting, and scales flat to `512K` tokens in `2.24 MiB` of state. Tl;dr, a three-staged architecture to seperate information holding and reasoning across different timescales, in O(1) memory.
 
-*(Formerly developed under codename `NiceFish-1`; historical logs and charts under `docs/` and `assets/` reflect the original codename.)*
+*(Note: This project has had several names, including Caldera, NiceFish; historical logs and charts under `docs/` and `assets/` most likely reflect the original name.)*
 
 ---
 
-## Why Ramekin Exists
+# Why Ramekin Exists
 
 Every sequence architecture hits one of two walls at long context:
 
-- **Standard Transformers (`AR++`)** keep an exact token-by-token KV cache — great for local copying, but state grows **`O(L)`** (`6.0 GiB` KV cache / `13.15 GiB` peak VRAM at `512K`, decode slowing `66 → 9 tok/s`, and RoPE perplexity collapsing past `32K`).
-- **SSMs & Linear RNNs (`Mamba-2`, `Gated DeltaNet`)** compress history into a fixed **`O(1)`** matrix — flat VRAM and flat `353K` NLL, **but** uniform exponential decay smears distant entities together (`0/32` exact recall at `L ≥ 8,192`).
+- Standard Transformers keep an exact token-by-token KV cache — great for local copying, but state grows **O(L)**, and inference by O(L^2).
+- SSMs & Linear RNNs (Mamba-2, Gated DeltaNet) compress history into a fixed O(1) matrix — flat VRAM and O(1) inference, but uniform exponential decay smears distant entities together (0/32` exact recall at `L ≥ 8,192`).
 
-**Ramekin-1 (`G30`, `25.07M` params)** splits memory across **three specialized timescales** using only **`6.7%`** of parameters for non-local memory, keeping total persistent state strictly **`O(1)` (`2.24 MiB`)**:
+Ramekin-1 (`G30`, `25.07M` params)** splits memory across three timescales using only 6.7% of parameters for non-local memory, keeping total persistent state strictly **`O(1)` (`2.24 MiB`):
 
 ![How Ramekin-1 Compares to Standard Transformers and Mamba-2 Hybrids](assets/architecture_comparison.png)
 
