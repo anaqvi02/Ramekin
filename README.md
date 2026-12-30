@@ -12,8 +12,8 @@ A strictly O(1)-state language model that beats matched Transformers on long-con
 
 At long context, existing models hit one of two walls:
 
-- Standard Transformers keep a token-by-token KV cache — great for local copying, but memory grows **O(L)** and prefill scales **O(L²)**.
-- SSMs and Linear RNNs (Mamba-2, Gated DeltaNet) compress history into one fixed O(1) matrix — flat memory and O(1) inference, but exponential decay blurs distant facts together (0/32 exact recall at 8K+).
+- Standard Transformers keep a token-by-token KV cache. Great for local copying, but memory grows **O(L)** and prefill scales **O(L²)**.
+- SSMs and Linear RNNs (Mamba-2, Gated DeltaNet) compress history into one fixed O(1) matrix. Memory and inference stay O(1), but exponential decay blurs distant facts together (0/32 exact recall at 8K+).
 
 Ramekin (25.07M params) splits memory across three timescales using only 6.7% of its parameters for long-range memory, keeping total state fixed at **2.24 MiB**:
 
@@ -25,17 +25,17 @@ Ramekin (25.07M params) splits memory across three timescales using only 6.7% of
 
 Ramekin splits syntax, running context, and exact facts into three parts:
 
-### 1. Local Chassis — Short-Range Syntax (93.3% of params)
-- **What it does:** 6 layers of sliding-window attention (64–128 tokens), short causal convs (`k=4`), SwiGLU MLPs, and 4 residual streams (`mHC`) mixed between layers.
+### 1. Local Chassis: Short-Range Syntax (93.3% of params)
+- **What it does:** 6 layers of sliding-window attention (64-128 tokens), short causal convs (`k=4`), SwiGLU MLPs, and 4 residual streams (`mHC`) mixed between layers.
 - **Why:** Most language structure is local. A fixed window handles nearby syntax cheaply, so the memory modules only have to deal with things further back.
 
-### 2. Q6 Spatial Cortex — Running Context (4.3% of params)
+### 2. Q6 Spatial Cortex: Running Context (4.3% of params)
 - **What it does:** Compresses every 8 tokens into 64 recurrent columns on a 6D hypercube, each with its own `16×16` fast-weight matrix. Runs after layer 2 and feeds context into layers 3 and 5.
 - **Why:** Long documents need a running gist (topic, plot, tone), not just raw lookup. A recurrent sheet tracks that in O(1) memory, passing signals both forward and backward across the cube.
 
 ![Q3 Spatial Cortex Demo](assets/q3_cortex_demo.gif)
 
-### 3. CleanCAM — Exact Fact Memory (2.4% of params)
+### 3. CleanCAM: Exact Fact Memory (2.4% of params)
 - **What it does:** A 256-slot key-value table. At layer 3, a learned gate writes the most important tokens per block. At layers 3 and 5, 4 heads read the top-4 matching slots, with a sink option so heads can abstain when nothing matches.
 - **Why:** Any decaying recurrent state eventually blurs specific details over long distances. Keeping exact facts in separate slots lets the model recall them 262K+ tokens later without fading.
 
@@ -71,7 +71,7 @@ Trained on the same 2.05B unique-token corpus and evaluated on 64 Val-Dev docume
 | Delta-CAM | 3.0434 | 3.1367 | 2.9775 |
 | NoPE-Evict-256 (capped KV) | 3.0809 | 3.1433 | 3.0278 |
 
-Ramekin takes #1 overall and beats the matched Transformer by **-0.257 nats/token** at 16k–32k — passing AR++'s 2.0B long-context NLL after ~650M tokens (<1/3 the compute).
+Ramekin takes #1 overall and beats the matched Transformer by **-0.257 nats/token** at 16k-32k, passing AR++'s 2.0B long-context NLL after ~650M tokens (<1/3 the compute).
 
 ## Long-Range Extrapolation (353K Books & 512K Memory)
 
@@ -88,7 +88,7 @@ At **524,288 tokens** (B=1 decode), Ramekin uses **0.163 GiB** peak VRAM (2.24 M
 
 ## Recall, Scaling & Speed
 
-- **262K causal recall (500M retrieval-tuned):** 100% (80/80) on single facts and 95% (76/80) with 16 distractors across 64K–262K — including **16/16 at 262K** (32× past training length), dropping to **0/16** when CleanCAM is zeroed out. On natural-text `recall.py`, it scores **32/32, 32/32, 31/32, 28/32** (L1k/4k/8k/correction) while slightly improving NLL over raw pretrain.
+- **262K causal recall (500M retrieval-tuned):** 100% (80/80) on single facts and 95% (76/80) with 16 distractors across 64K-262K, including **16/16 at 262K** (32× past training length), dropping to **0/16** when CleanCAM is zeroed out. On natural-text `recall.py`, it scores **32/32, 32/32, 31/32, 28/32** (L1k/4k/8k/correction) while slightly improving NLL over raw pretrain.
 - **Scaling:** A 50M-step sweep from 200M → 2.0B shows recall jumping sharply between 200M and 300M tokens (34% → 94%, peaking at 100% at 650M).
 - **Training speed:** Custom Triton kernels for the Q6 cortex and BF16 mHC push training from **88.1k → 151.9k tok/s** (**1.72× faster**, `-2.44 GiB` VRAM) on an RTX 6000 Ada with exact backward parity. Details in [`docs/REPORT_K20.md`](docs/REPORT_K20.md).
 
@@ -101,7 +101,7 @@ At **524,288 tokens** (B=1 decode), Ramekin uses **0.163 GiB** peak VRAM (2.24 M
 When we moved retrieval fine-tuning from 500M to 2.0B, 8K and 24K recall flipped depending on the priority decay setting. Stepping through the CleanCAM write kernel showed why:
 
 - **Slot livelock:** Leaky filler writes push the table's minimum priority `p_min` past `p* ≈ 0.859`, where a newly written gold fact gets a write weight `w_write < p_min`. Its slot stays stuck as the lowest-priority slot and gets overwritten **215–256 times in a row** by later filler.
-- **Both halves work separately:** Tightening the salience gate stops filler leaks (`0` leaky writes, `0` overwrites, **100% intact gold**, and **2.9977 NLL — no drift** from raw pretrain), while entity-key binding gets **93.8% @ 8K** and **100% @ 24K** whenever gold isn't livelocked.
+- **Both halves work separately:** Tightening the salience gate stops filler leaks (`0` leaky writes, `0` overwrites, **100% intact gold**, and **2.9977 NLL**, with no drift from raw pretrain), while entity-key binding gets **93.8% @ 8K** and **100% @ 24K** whenever gold isn't livelocked.
 
 ![Recall Inversion and Slot Livelock](assets/livelock_crossing.png)
 
