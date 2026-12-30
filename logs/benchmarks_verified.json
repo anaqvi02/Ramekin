@@ -1,0 +1,52 @@
+{
+  "provenance": "Compiled verbatim from certified repo outputs: experiments/2b_arena/out/*.json, experiments/hybrids/out/*.json, experiments/r8_extrap/report_8.md (Jobs 7832/7834/7839, eval/extrap_512k.json), docs/archive/arena_report.md, and docs/REPORT_K20.md (Job 7880). Zero test.bin touches.",
+  "arena_2b": [
+    {"model": "Ramekin-1 (G30)", "short": "Ramekin-1\n(G30)", "job": "7847", "overall": 2.9966, "bin_4k_8k": 3.0691, "bin_16k_32k": 2.9098, "highlight": true},
+    {"model": "AR++", "short": "AR++\n(Transformer)", "job": "7848", "overall": 3.0156, "bin_4k_8k": 2.9590, "bin_16k_32k": 3.1671, "highlight": false},
+    {"model": "NF2-Wide", "short": "NF2-Wide", "job": "815279+7882", "overall": 3.0347, "bin_4k_8k": 3.1292, "bin_16k_32k": 2.9719, "highlight": false},
+    {"model": "NF2-512", "short": "NF2-512", "job": "815278+7881", "overall": 3.0373, "bin_4k_8k": 3.1342, "bin_16k_32k": 2.9708, "highlight": false},
+    {"model": "Dual-CAM", "short": "Dual-CAM", "job": "815280+7885", "overall": 3.0425, "bin_4k_8k": 3.1212, "bin_16k_32k": 2.9779, "highlight": false},
+    {"model": "Delta-CAM", "short": "Delta-CAM", "job": "7868+7877", "overall": 3.0434, "bin_4k_8k": 3.1367, "bin_16k_32k": 2.9775, "highlight": false},
+    {"model": "NoPE-Evict-256", "short": "NoPE-Evict\n-256", "job": "7869+7870", "overall": 3.0809, "bin_4k_8k": 3.1433, "bin_16k_32k": 3.0278, "highlight": false}
+  ],
+  "extrap_512k_vram": {
+    "source": "eval/extrap_512k.json (cited in experiments/r8_extrap/report_8.md §4.2, B=1 decode)",
+    "lengths": [65536, 131072, 262144, 524288],
+    "labels": ["64K", "128K", "256K", "512K"],
+    "g30_peak_gib": [0.163, 0.163, 0.163, 0.163],
+    "g30_state_mib": [2.24, 2.24, 2.24, 2.24],
+    "g30_tok_s": [18.59, 18.58, 18.63, 18.61],
+    "ar_peak_gib": [1.761, 3.388, 6.641, 13.147],
+    "ar_state_gib": [0.75, 1.50, 3.00, 6.00],
+    "ar_tok_s": [66.17, 34.48, 18.19, 9.22]
+  },
+  "extrap_262k_recall_500m": {
+    "source": "experiments/r8_extrap/report_8.md §4.1 (s2_arm2.pt, Jobs 7832 & 7839, occ=256/256)",
+    "n16_dists": [8192, 24576, 65536, 131072, 262144],
+    "n16_labels": ["8K", "24K", "64K", "128K", "262K"],
+    "n16_hit": [0.9531, 0.9219, 0.9688, 0.9062, 1.0],
+    "n16_counts": ["61/64", "59/64", "31/32", "29/32", "16/16"],
+    "n1_dists": [65536, 131072, 262144],
+    "n1_hit": [1.0, 1.0, 1.0],
+    "n1_counts": ["32/32", "32/32", "16/16"],
+    "zero_ablate_262k_n1": 0.0,
+    "zero_ablate_262k_n16": 0.0
+  },
+  "real_book_353k_nll": {
+    "source": "docs/archive/arena_report.md §3.B (5 longest held-out PG-19 books, 500M arena)",
+    "bins": ["0-8k", "8k-32k", "32k-64k", "64k-128k", "128k-256k", "256k-353k"],
+    "ar": [2.994, 3.187, 4.865, 6.853, 7.344, 7.104],
+    "g27": [3.122, 3.274, 3.328, 3.339, 3.239, 3.309],
+    "mamba2": [3.042, 3.189, 3.246, 3.245, 3.127, 3.222],
+    "deltanet": [3.035, 3.183, 3.229, 3.231, 3.117, 3.210]
+  },
+  "kernel_2_0": {
+    "source": "docs/REPORT_K20.md (RTX 6000 Ada, B=64, 4x256=65,536 tok/step)",
+    "baseline_tok_s": 88108,
+    "baseline_vram_gib": 10.98,
+    "k20_tok_s": 151921,
+    "k20_vram_gib": 8.54,
+    "speedup": 1.72,
+    "bwd_lg_cos": 0.999998
+  }
+}
