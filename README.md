@@ -33,6 +33,8 @@ Ramekin separates **syntax**, **running context**, and **exact facts** into thre
 - **What it does:** Compresses every 8 tokens into a 64-column recurrent sheet arranged on a 6D geometry, where each column carries its own `16×16` delta-rule fast-weight matrix. Runs after layer 2 and feeds causal context codes into layers 3 and 5.
 - **The theory:** Long documents need a continuously updated *gist* — topic, narrative state, tone — not just raw token lookup. A recurrent fast-weight sheet holds compressed world state in O(1) memory without choking on individual tokens.
 
+![Q3 Spatial Cortex Demo](assets/q3_cortex_demo.gif)
+
 ### 3. CleanCAM — Episodic Slot Memory (2.4% of params)
 - **What it does:** A fixed 256-slot content-addressed key-value table. At layer 3, a learned salience gate selects the most informative tokens per block to write; at layers 3 and 5, 4 sparse top-4 attention heads read from the table with a `softmax1` sink (letting heads abstain when nothing matches).
 - **The theory:** Any fading recurrent state eventually blurs specific entities together over tens of thousands of tokens. Separating **episodic storage** into discrete key-value slots lets the model hold exact facts across 262K+ tokens in O(1) memory without exponential decay.
