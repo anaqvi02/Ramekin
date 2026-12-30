@@ -1,7 +1,7 @@
 {
   "provenance": "Compiled verbatim from certified repo outputs: experiments/2b_arena/out/*.json, experiments/hybrids/out/*.json, experiments/r8_extrap/report_8.md (Jobs 7832/7834/7839, eval/extrap_512k.json), docs/archive/arena_report.md, and docs/REPORT_K20.md (Job 7880). Zero test.bin touches.",
   "arena_2b": [
-    {"model": "Ramekin-1 (G30)", "short": "Ramekin-1\n(G30)", "job": "7847", "overall": 2.9966, "bin_4k_8k": 3.0691, "bin_16k_32k": 2.9098, "highlight": true},
+    {"model": "Ramekin", "short": "Ramekin", "job": "7847", "overall": 2.9966, "bin_4k_8k": 3.0691, "bin_16k_32k": 2.9098, "highlight": true},
     {"model": "AR++", "short": "AR++\n(Transformer)", "job": "7848", "overall": 3.0156, "bin_4k_8k": 2.9590, "bin_16k_32k": 3.1671, "highlight": false},
     {"model": "NF2-Wide", "short": "NF2-Wide", "job": "815279+7882", "overall": 3.0347, "bin_4k_8k": 3.1292, "bin_16k_32k": 2.9719, "highlight": false},
     {"model": "NF2-512", "short": "NF2-512", "job": "815278+7881", "overall": 3.0373, "bin_4k_8k": 3.1342, "bin_16k_32k": 2.9708, "highlight": false},

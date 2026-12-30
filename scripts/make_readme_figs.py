@@ -89,7 +89,7 @@ def make_architecture_comparison():
     a2b = {r["model"]: r for r in bm["arena_2b"]}
     ext = bm["extrap_512k_vram"]
     ar_nll = a2b["AR++"]
-    g30_nll = a2b["Ramekin-1 (G30)"]
+    g30_nll = a2b["Ramekin"]
 
     fig, ax = plt.subplots(figsize=(16.8, 8.2), dpi=300)
     fig.patch.set_facecolor("white")
@@ -99,7 +99,7 @@ def make_architecture_comparison():
     ax.axis("off")
 
     # Main title
-    ax.text(0.5, 0.965, "How Ramekin-1 (G30) Compares to Standard Transformers and Mamba-2 Hybrids",
+    ax.text(0.5, 0.965, "How Ramekin Compares to Standard Transformers and Mamba-2 Hybrids",
             ha="center", va="center", fontsize=14.5, fontweight="bold", color="#0f172a")
     ax.text(0.5, 0.930,
             "All three models matched at ~25M params on identical PG-19 + FineWeb-Edu real-text corpora",
@@ -111,7 +111,7 @@ def make_architecture_comparison():
          "24.94M params  •  Full Causal Attention", "#991b1b"),
         (0.34, 0.30, "#fffbeb", "#fcd34d", "2. SSM / Linear-RNN (Mamba-2 + SWA)",
          "24.94M params  •  4× SSD + 2× Local SWA", "#92400e"),
-        (0.66, 0.32, "#f0fdfa", "#14b8a6", "3. Ramekin-1 (G30) — 3-Timescale Hybrid",
+        (0.66, 0.32, "#f0fdfa", "#14b8a6", "3. Ramekin — 3-Timescale Hybrid",
          "25.07M params  •  SWA + Q6 Cortex + CleanCAM", "#0f766e"),
     ]
     for cx, cw, bg, bc, title, sub, tc in cols:
@@ -264,7 +264,7 @@ def make_extrap_and_memory():
     ax2.plot(x_b, ar_v, "-s", color="#dc2626", linewidth=2.4, markersize=7.5,
              label="AR++ (Full Transformer, O(L) KV)", zorder=3)
     ax2.plot(x_b, g30_v, "-o", color="#059669", linewidth=2.6, markersize=7.5,
-             label="Ramekin-1 (G30, O(1) 2.24 MiB state)", zorder=4)
+             label="Ramekin (O(1) 2.24 MiB state)", zorder=4)
     ax2.fill_between(x_b, g30_v, ar_v, color="#fee2e2", alpha=0.45, zorder=1)
 
     for i, (av, gv) in enumerate(zip(ar_v, g30_v)):
@@ -327,7 +327,7 @@ def make_extrap_and_memory():
                facecolor="white", edgecolor="#cbd5e1", fontsize=7.8)
 
     fig.suptitle(
-        "Ramekin-1 (G30) Headline Benchmarks: Long-Context NLL, O(1) 512K Memory, and Certified 262K Causal Recall",
+        "Ramekin Headline Benchmarks: Long-Context NLL, O(1) 512K Memory, and Certified 262K Causal Recall",
         fontsize=12.0, fontweight="bold", y=0.99, color="#0f172a",
     )
     fig.tight_layout(rect=[0, 0, 1, 0.94])
@@ -462,7 +462,7 @@ def make_livelock_crossing():
                ncol=2, frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.1)
 
     fig.suptitle(
-        f"Ramekin-1 (G30) CleanCAM Livelock Diagnosis — Triton Parity: "
+        f"Ramekin CleanCAM Livelock Diagnosis — Triton Parity: "
         f"max_k_err={gp['max_k_err']:.2e}, max_prio_err={gp['max_prio_err']:.2e}",
         fontsize=11.5, fontweight="bold", y=0.98, color="#0f172a",
     )

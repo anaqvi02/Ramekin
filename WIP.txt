@@ -1,5 +1,5 @@
-RAMEKIN-1 (G30) — WORK IN PROGRESS & RESEARCH ROADMAP
-=====================================================
+RAMEKIN — WORK IN PROGRESS & RESEARCH ROADMAP
+=============================================
 Last updated: exp_r10 wrap-up (post-8037 Triton-parity Purity Probe)
 
 HARD GUARDRAILS (NEVER VIOLATE)
@@ -67,7 +67,7 @@ HARD GUARDRAILS (NEVER VIOLATE)
 
 3. LONG-TERM RESEARCH HORIZON
 -----------------------------
-[3.1] Chinchilla Scaling Limit Measurement for Memory-Augmented Ramekin-1 Models:
+[3.1] Chinchilla Scaling Limit Measurement for Memory-Augmented Ramekin Models:
       - Systematically map compute-optimal scaling laws across (N_params, D_tokens, M_slots)
         for O(1)-state SWA + Q6 + CleanCAM hybrids versus dense Transformers, separating
         parametric capacity scaling from external episodic table scaling.
