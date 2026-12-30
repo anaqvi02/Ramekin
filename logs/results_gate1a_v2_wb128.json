@@ -1,0 +1,57 @@
+{
+  "init": "exp_2b/ckpts/g30_2b.pt",
+  "out_ckpt": "exp_r10/ckpts/r10_s1a_v2_wb128.pt",
+  "out_md5": "27b59eeca363d8b735b4d3a94d4034f9",
+  "wb": 128,
+  "w_nat_sal": 1.0,
+  "steps": 300,
+  "early_stopped": false,
+  "sal_b": -0.2544,
+  "sal_wn": 1.2708,
+  "prio_decay": 0.9999,
+  "multifact": {
+    "top4_recall": 1.0,
+    "sal_fact_p50_95_99": [
+      2.453,
+      3.16,
+      3.335
+    ],
+    "sal_filler_p50_95_99": [
+      -3.438,
+      -1.906,
+      -1.07
+    ],
+    "p99_filler": -1.0703,
+    "p50_fact": 2.4531
+  },
+  "recall_l1k": {
+    "l1k_needle_max_p50_95_99": [
+      3.203,
+      4.041,
+      4.281
+    ],
+    "l1k_filler_p50_95_99": [
+      -3.422,
+      -1.843,
+      -0.855
+    ]
+  },
+  "natural": {
+    "n_docs": 64,
+    "overall": 3.0157,
+    "bin_4k_8k": 3.0766,
+    "bin_16k_32k": 2.9346,
+    "mean_p_sink": 0.0938,
+    "frac_top4_gt_01": 1.0,
+    "nat_sal_p50_95_99": [
+      -2.531,
+      1.391,
+      2.828
+    ],
+    "sec": 220.8
+  },
+  "gate1a_pass": false,
+  "pass_overall_le_3015": false,
+  "pass_p99_filler_le_m2": false,
+  "total_sec": 634.7
+}

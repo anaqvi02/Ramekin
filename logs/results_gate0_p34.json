@@ -1,0 +1,203 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.8.0+cu128",
+  "probe3": {
+    "sink_sweep_16doc": {
+      "0.3": {
+        "n_docs": 16,
+        "overall": 3.1324,
+        "bin_4k_8k": 3.1452,
+        "bin_16k_32k": 3.1044,
+        "mean_p_sink": 0.3964,
+        "sec": 80.0
+      },
+      "0.15": {
+        "n_docs": 16,
+        "overall": 3.1549,
+        "bin_4k_8k": 3.174,
+        "bin_16k_32k": 3.1249,
+        "mean_p_sink": 0.2187,
+        "sec": 54.4
+      },
+      "0.05": {
+        "n_docs": 16,
+        "overall": 3.2016,
+        "bin_4k_8k": 3.2321,
+        "bin_16k_32k": 3.1526,
+        "mean_p_sink": 0.1239,
+        "sec": 54.6
+      },
+      "-0.05": {
+        "n_docs": 16,
+        "overall": 3.2661,
+        "bin_4k_8k": 3.3046,
+        "bin_16k_32k": 3.1891,
+        "mean_p_sink": 0.0609,
+        "sec": 54.4
+      }
+    },
+    "alpha_sweep_16doc": {
+      "0.0": {
+        "n_docs": 16,
+        "overall": 3.1435,
+        "bin_4k_8k": 3.1578,
+        "bin_16k_32k": 3.1065,
+        "mean_p_sink": 0.3987,
+        "sec": 46.6
+      },
+      "0.25": {
+        "n_docs": 16,
+        "overall": 3.135,
+        "bin_4k_8k": 3.1491,
+        "bin_16k_32k": 3.0995,
+        "mean_p_sink": 0.3981,
+        "sec": 46.8
+      },
+      "0.5": {
+        "n_docs": 16,
+        "overall": 3.1308,
+        "bin_4k_8k": 3.1444,
+        "bin_16k_32k": 3.0974,
+        "mean_p_sink": 0.3975,
+        "sec": 46.6
+      },
+      "1.0": {
+        "n_docs": 16,
+        "overall": 3.1324,
+        "bin_4k_8k": 3.1452,
+        "bin_16k_32k": 3.1044,
+        "mean_p_sink": 0.3964,
+        "sec": 46.9
+      }
+    },
+    "full_64doc": {
+      "alpha=0.0": {
+        "n_docs": 64,
+        "overall": 3.0626,
+        "bin_4k_8k": 3.1379,
+        "bin_16k_32k": 2.9665,
+        "mean_p_sink": 0.4124,
+        "sec": 210.1
+      },
+      "cos_sink=-0.05": {
+        "n_docs": 64,
+        "overall": 3.1859,
+        "bin_4k_8k": 3.2785,
+        "bin_16k_32k": 3.0712,
+        "mean_p_sink": 0.0658,
+        "sec": 211.2
+      }
+    }
+  },
+  "probe4": {
+    "baseline": {
+      "nll": {
+        "n_docs": 64,
+        "overall": 2.9966,
+        "bin_4k_8k": 3.0689,
+        "bin_16k_32k": 2.9098,
+        "mean_p_sink": 0.0692,
+        "sec": 376.9
+      },
+      "recall": {
+        "neutral_L1024": {
+          "margin": 0.0289,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1187
+        },
+        "neutral_L4096": {
+          "margin": 0.0219,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.0864
+        },
+        "neutral_L8192": {
+          "margin": 0.0319,
+          "both": 1,
+          "pairs": 32,
+          "p_sink": 0.1078
+        },
+        "correction_L914": {
+          "margin": -0.733,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1247
+        }
+      }
+    },
+    "zero_cam": {
+      "nll": {
+        "n_docs": 64,
+        "overall": 3.0626,
+        "bin_4k_8k": 3.1379,
+        "bin_16k_32k": 2.9665,
+        "mean_p_sink": 0.0687,
+        "sec": 216.3
+      },
+      "recall": {
+        "neutral_L1024": {
+          "margin": -0.0024,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1175
+        },
+        "neutral_L4096": {
+          "margin": -0.0011,
+          "both": 1,
+          "pairs": 32,
+          "p_sink": 0.086
+        },
+        "neutral_L8192": {
+          "margin": -0.0009,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1087
+        },
+        "correction_L914": {
+          "margin": -0.0131,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1235
+        }
+      }
+    },
+    "zero_q6": {
+      "nll": {
+        "n_docs": 64,
+        "overall": 3.0378,
+        "bin_4k_8k": 3.1162,
+        "bin_16k_32k": 2.9446,
+        "mean_p_sink": 0.0684,
+        "sec": 215.5
+      },
+      "recall": {
+        "neutral_L1024": {
+          "margin": 0.0407,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1179
+        },
+        "neutral_L4096": {
+          "margin": 0.0399,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.0862
+        },
+        "neutral_L8192": {
+          "margin": 0.0401,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1073
+        },
+        "correction_L914": {
+          "margin": -0.8034,
+          "both": 0,
+          "pairs": 32,
+          "p_sink": 0.1239
+        }
+      }
+    }
+  },
+  "total_sec": 1756.3
+}

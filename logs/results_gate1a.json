@@ -1,0 +1,55 @@
+{
+  "init": "exp_2b/ckpts/g30_2b.pt",
+  "out_ckpt": "exp_r10/ckpts/r10_s1a_sel.pt",
+  "out_md5": "7a510e1eeebd718fa25ea54be90ee9bf",
+  "steps": 50,
+  "early_stopped": true,
+  "sal_b": -0.3398,
+  "sal_wn": 2.5108,
+  "prio_decay": 0.9999,
+  "multifact": {
+    "top4_recall": 1.0,
+    "sal_fact_p50_95_99": [
+      5.781,
+      9.391,
+      10.403
+    ],
+    "sal_filler_p50_95_99": [
+      -11.312,
+      -7.594,
+      -5.938
+    ],
+    "p99_filler": -5.9375,
+    "p50_fact": 5.7812
+  },
+  "recall_l1k": {
+    "l1k_needle_max_p50_95_99": [
+      6.359,
+      10.203,
+      12.747
+    ],
+    "l1k_filler_p50_95_99": [
+      -11.25,
+      -7.562,
+      -5.781
+    ]
+  },
+  "natural": {
+    "n_docs": 64,
+    "overall": 3.044,
+    "bin_4k_8k": 3.1061,
+    "bin_16k_32k": 2.964,
+    "mean_p_sink": 0.0973,
+    "frac_top4_gt_01": 0.9605,
+    "nat_sal_p50_95_99": [
+      -5.438,
+      -0.28,
+      2.875
+    ],
+    "sec": 255.6
+  },
+  "gate1a_pass": false,
+  "pass_overall_le_3015": false,
+  "pass_p99_filler_le_m2": true,
+  "total_sec": 335.0
+}
